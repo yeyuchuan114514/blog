@@ -1,0 +1,86 @@
+---
+import { articleGridClass } from "@/components/post/articleLayout";
+import Icon from "@/components/ui/Icon.astro";
+import { I18nKey, t } from "@/i18n";
+
+interface Props {
+  contentId: string;
+}
+
+const { contentId } = Astro.props;
+---
+
+<post-floating-actions
+  class="pointer-events-none invisible fixed inset-x-0 bottom-12 z-40 block translate-y-2 opacity-0 transition-[opacity,translate,visibility] transition-discrete duration-250 ease-soft data-visible:visible data-visible:translate-y-0 data-visible:opacity-100"
+  data-content-id={contentId}
+  inert
+>
+  <div class="mx-auto w-page-content max-w-content-wide">
+    <div class={articleGridClass}>
+      <div
+        class="pointer-events-auto justify-self-end wide:col-start-3 wide:justify-self-start"
+        role="group"
+        aria-label={t(I18nKey.postQuickActions)}
+      >
+        <button
+          class="grid size-11 cursor-pointer place-items-center rounded-full border border-border-control bg-page text-text-soft transition-colors hover:bg-surface-hover hover:text-text"
+          type="button"
+          aria-label={t(I18nKey.backToTop)}
+        >
+          <Icon class="-rotate-90" name="arrow" size={20} />
+        </button>
+      </div>
+    </div>
+  </div>
+</post-floating-actions>
+
+<script>
+  class PostFloatingActionsElement extends HTMLElement {
+    #lifecycle?: AbortController;
+
+    connectedCallback() {
+      const content = document.getElementById(this.dataset.contentId ?? "");
+      const button = this.querySelector("button");
+      if (!content || !button) return;
+
+      this.#lifecycle = new AbortController();
+      const { signal } = this.#lifecycle;
+      const offset = Number.parseFloat(getComputedStyle(this).bottom) || 0;
+      let frame = 0;
+
+      const update = () => {
+        const actionBottom = window.innerHeight - offset;
+        const shouldShow =
+          window.scrollY >= window.innerHeight * 0.75 && content.getBoundingClientRect().bottom > actionBottom;
+        this.toggleAttribute("data-visible", shouldShow);
+        this.inert = !shouldShow;
+      };
+      const scheduleUpdate = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(update);
+      };
+      const observer = new ResizeObserver(scheduleUpdate);
+      observer.observe(content);
+
+      button.addEventListener("click", () => window.scrollTo({ top: 0 }), { signal });
+      document.addEventListener("scroll", scheduleUpdate, { passive: true, signal });
+      window.addEventListener("resize", scheduleUpdate, { passive: true, signal });
+      signal.addEventListener(
+        "abort",
+        () => {
+          cancelAnimationFrame(frame);
+          observer.disconnect();
+        },
+        { once: true },
+      );
+
+      update();
+    }
+
+    disconnectedCallback() {
+      this.#lifecycle?.abort();
+    }
+  }
+
+  customElements.define("post-floating-actions", PostFloatingActionsElement);
+</script>

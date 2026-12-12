@@ -1,0 +1,152 @@
+/* Use the site's resolved theme so a manual theme choice can override the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-page: #fdfdfc;
+  --color-surface: #ffffff;
+  --color-panel: rgba(255, 255, 255, 0.92);
+  --color-text: #3a3a3a;
+  --color-text-soft: #626460;
+  --color-muted: #666862;
+  --color-border: #e7e8e5;
+  --color-border-strong: #dbdcd8;
+  --color-border-control: #c8cac4;
+  --color-surface-hover: #f3f3f1;
+  --color-surface-selected: #eaece8;
+  --color-link: #35686b;
+  --color-link-underline: color-mix(in srgb, currentColor 65%, transparent);
+  --color-focus-ring: var(--color-link);
+  --color-coral: #e98989;
+  --color-info: #4c89a0;
+  --color-info-soft: #eaf2f5;
+  --color-success: #557563;
+  --color-success-soft: #edf3ef;
+  --color-warning: #8a6838;
+  --color-warning-soft: #f6f0e5;
+  --color-special: #716783;
+  --color-special-soft: #f1eff5;
+  --color-draft: #a65f63;
+  --color-draft-soft: #fff0f0;
+  --color-code: #b64f58;
+  --color-code-soft: #f7eded;
+  --color-hero: #f9f7f3;
+  --color-prose-quote-border: #a2a49e;
+  --color-code-block: #292c2e;
+  --color-code-block-text: #f0f1f0;
+  --color-selection-bg: #e0e3dc;
+  --color-overlay: rgba(22, 30, 31, 0.46);
+  --color-image-preview-overlay: rgba(22, 30, 31, 0.7);
+  --color-image-preview-control: rgba(22, 30, 31, 0.55);
+  --color-image-preview-control-hover: rgba(22, 30, 31, 0.75);
+  --color-image-preview-control-border: transparent;
+  --color-image-preview-control-text: #fdfdfc;
+  --color-shadow: rgba(28, 45, 46, 0.14);
+  --color-spoiler-particle: rgba(18, 18, 18, 0.98);
+  --color-spoiler-particle-soft: rgba(52, 52, 52, 0.86);
+
+  /* Use only tablet and wide so responsive components switch layouts together. */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 47.5625rem;
+  --breakpoint-wide: 73.8125rem;
+
+  --radius-*: initial;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-panel: var(--panel-radius);
+  --radius-full: 9999px;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --container-site-header: 1700px;
+  --container-content-wide: calc(var(--container-site-header) - 2 * var(--spacing-site-gutter-wide));
+  --container-content-narrow: 65rem;
+  /* Reserve the original 8rem outer inset, 36rem of side columns, and 4rem of gaps. */
+  --container-article-column: min(var(--container-content-narrow), 100vi - 48rem);
+
+  --spacing-site-gutter: 1rem;
+  --spacing-site-gutter-wide: 4.5rem;
+  --spacing-page-content: calc(100% - 2 * var(--spacing-site-gutter));
+
+  --background-image-hero-mobile: linear-gradient(
+    to bottom,
+    transparent 50%,
+    color-mix(in srgb, var(--color-hero) 84%, transparent) 66%,
+    color-mix(in srgb, var(--color-hero) 96%, transparent) 80%
+  );
+  --background-image-hero-wide: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-hero) 98%, transparent) 0%,
+    color-mix(in srgb, var(--color-hero) 94%, transparent) 27%,
+    color-mix(in srgb, var(--color-hero) 52%, transparent) 48%,
+    color-mix(in srgb, var(--color-hero) 2%, transparent) 69%
+  );
+  --background-image-title-highlight: linear-gradient(rgba(238, 135, 139, 0.62), rgba(238, 135, 139, 0.62));
+
+  --text-hero-wide: clamp(2.75rem, 3.5vw, 3.5rem);
+  --text-hero-wide--line-height: 1.42;
+  --text-page-title: clamp(1.625rem, 3vw, 2.125rem);
+  --text-page-title--line-height: 1.35;
+  --text-post-card-title: clamp(1.125rem, 1.6vw, 1.3125rem);
+  --text-post-card-title--line-height: 1.45;
+}
+
+@layer base {
+  :root {
+    --panel-radius: 0.875rem;
+
+    @variant tablet {
+      --panel-radius: 1rem;
+      --spacing-site-gutter: 1.5rem;
+    }
+
+    @variant wide {
+      --spacing-site-gutter: var(--spacing-site-gutter-wide);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-page: #181a1c;
+    --color-surface: #202326;
+    --color-panel: rgba(32, 35, 38, 0.94);
+    --color-text: #dedcd8;
+    --color-text-soft: #b3b2ad;
+    --color-muted: #a7a7a2;
+    --color-border: #2e3235;
+    --color-border-strong: #3c4246;
+    --color-border-control: #535a60;
+    --color-surface-hover: #292d30;
+    --color-surface-selected: #373d41;
+    --color-link: #92bbbc;
+    --color-coral: #dd8588;
+    --color-info: #79aec1;
+    --color-info-soft: #1d3037;
+    --color-success: #91b69f;
+    --color-success-soft: #203129;
+    --color-warning: #d2b078;
+    --color-warning-soft: #352d20;
+    --color-special: #b1a5c3;
+    --color-special-soft: #2e2a38;
+    --color-draft: #e08d90;
+    --color-draft-soft: #382426;
+    --color-code: #f09a9f;
+    --color-code-soft: #352426;
+    --color-hero: var(--color-surface);
+    --color-prose-quote-border: #747a7e;
+    --color-code-block: #111315;
+    --color-code-block-text: #e9ebeb;
+    --color-selection-bg: #41484d;
+    --color-overlay: rgba(0, 0, 0, 0.64);
+    --color-image-preview-control: rgba(110, 124, 127, 0.48);
+    --color-image-preview-control-hover: rgba(124, 138, 142, 0.65);
+    --color-image-preview-control-border: rgba(253, 253, 252, 0.4);
+    --color-shadow: rgba(0, 0, 0, 0.42);
+    --color-spoiler-particle: rgba(245, 243, 239, 0.98);
+    --color-spoiler-particle-soft: rgba(207, 204, 198, 0.86);
+    --background-image-title-highlight: linear-gradient(rgba(221, 133, 136, 0.48), rgba(221, 133, 136, 0.48));
+  }
+}

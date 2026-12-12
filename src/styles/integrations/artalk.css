@@ -1,0 +1,60 @@
+.artalk,
+.atk-layer-wrap,
+.artalk.atk-dark-mode,
+.atk-layer-wrap.atk-dark-mode {
+  --at-color-font: var(--color-text);
+  --at-color-deep: var(--color-text);
+  --at-color-sub: var(--color-text-soft);
+  --at-color-grey: var(--color-muted);
+  --at-color-meta: var(--color-muted);
+  --at-color-border: var(--color-border);
+  --at-color-light: var(--color-link);
+  --at-color-bg: var(--color-surface);
+  --at-color-bg-transl: var(--color-panel);
+  --at-color-bg-grey: var(--color-surface-hover);
+  --at-color-bg-grey-transl: var(--color-panel);
+  --at-color-bg-light: var(--color-surface-hover);
+  --at-color-main: var(--color-link);
+  --at-color-red: var(--color-draft);
+  --at-color-pink: var(--color-coral);
+  --at-color-yellow: var(--color-warning);
+  --at-color-green: var(--color-success);
+  --at-color-gradient: linear-gradient(180deg, var(--color-transparent), var(--color-surface));
+}
+
+.artalk,
+.atk-layer-wrap,
+.artalk *,
+.atk-layer-wrap * {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+.artalk .atk-main-editor,
+.artalk .atk-list-header,
+.artalk .atk-list-footer {
+  border-color: var(--color-border);
+}
+
+.artalk .atk-main-editor,
+.artalk input,
+.artalk textarea,
+.artalk button {
+  border-radius: var(--radius-md);
+}
+
+.artalk .atk-main-editor > .atk-bottom .atk-send-btn,
+.atk-layer-dialog-wrap > .atk-layer-dialog > .atk-layer-dialog-actions button:active {
+  color: var(--color-page);
+}
+
+.artalk .atk-main-editor > .atk-bottom .atk-send-btn:focus-visible,
+.atk-layer-dialog-wrap > .atk-layer-dialog > .atk-layer-dialog-actions button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+[data-comment-read-only] .artalk .atk-main-editor,
+[data-comment-read-only] .artalk .atk-comment > .atk-main > .atk-footer .atk-actions {
+  display: none !important;
+}
