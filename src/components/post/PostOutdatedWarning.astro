@@ -1,5 +1,5 @@
 ---
-import { getElapsedDays } from "@/components/post/outdatedWarning";
+import { getElapsedDays, isPostOutdated } from "@/components/post/outdatedWarning";
 import { I18nKey, t } from "@/i18n";
 import { formatPostDate } from "@/utils/postDates";
 
@@ -11,6 +11,7 @@ interface Props {
 const { lastUpdatedAt, thresholdDays } = Astro.props;
 const normalizedThresholdDays = Math.max(1, Math.floor(thresholdDays));
 const elapsedDays = getElapsedDays(lastUpdatedAt.getTime());
+const outdated = isPostOutdated(lastUpdatedAt, thresholdDays);
 const formattedDate = formatPostDate(lastUpdatedAt);
 const summaryTemplate = t(I18nKey.postOutdatedSummary, { date: formattedDate, days: "{days}" });
 ---
@@ -21,7 +22,7 @@ const summaryTemplate = t(I18nKey.postOutdatedSummary, { date: formattedDate, da
   data-last-updated-at={lastUpdatedAt.toISOString()}
   data-summary-template={summaryTemplate}
   data-threshold-days={normalizedThresholdDays}
-  hidden={elapsedDays < normalizedThresholdDays}
+  hidden={!outdated}
   role="note"
 >
   <span class="min-w-0 text-sm leading-6">

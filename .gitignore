@@ -32,3 +32,8 @@ pnpm-debug.log*
 
 # cloudflare wrangler
 .wrangler/
+
+# obsidian vault state (keep plugin sources, ignore per-machine state)
+src/content/.obsidian/workspace*.json
+src/content/.obsidian/cache
+src/content/.obsidian/plugins/*/data.json

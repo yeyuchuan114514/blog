@@ -1,0 +1,32 @@
+---
+import ReadingBody from "@/components/prose/ReadingBody.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { siteConfig } from "@/config/siteConfig";
+import { I18nKey, t } from "@/i18n";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatPostDate } from "@/utils/postDates";
+import { getStandalonePage } from "@/utils/standalonePages";
+import { render } from "astro:content";
+
+const { entry: page } = await getStandalonePage("writing-guide");
+const { Content } = await render(page);
+const updatedAt = page.data.updatedAt ? formatPostDate(page.data.updatedAt) : undefined;
+---
+
+<BaseLayout title={`${page.data.title} · ${siteConfig.title}`} description={page.data.description}>
+  <header class="pt-4 pb-2 tablet:pt-8">
+    <h1 class="m-0 text-page-title font-semibold">{page.data.title}</h1>
+    {page.data.description && <p class="mt-2 mb-0 text-sm leading-6 text-muted">{page.data.description}</p>}
+    {updatedAt && <p class="mt-2 mb-0 text-sm text-muted">{t(I18nKey.writingLatestUpdate, { date: updatedAt })}</p>}
+  </header>
+
+  <article class="border-t border-border">
+    <ReadingBody>
+      <Content />
+    </ReadingBody>
+  </article>
+
+  <TextLink class="mt-8" href="/writing">
+    {t(I18nKey.navigationWriting)}
+  </TextLink>
+</BaseLayout>

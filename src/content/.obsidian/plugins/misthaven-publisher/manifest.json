@@ -1,0 +1,9 @@
+{
+  "id": "misthaven-publisher",
+  "name": "Misthaven 发布",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "为 Misthaven Astro 博客起草、检查并发布文章：新建草稿、体检 frontmatter、本地预览与一键发布。",
+  "author": "叶羽川",
+  "isDesktopOnly": true
+}

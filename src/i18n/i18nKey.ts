@@ -3,6 +3,7 @@ export const I18nKey = {
   navigationPosts: "navigation.posts",
   navigationTags: "navigation.tags",
   navigationArchive: "navigation.archive",
+  navigationWriting: "navigation.writing",
   navigationFriends: "navigation.friends",
   navigationAbout: "navigation.about",
   primaryNavigation: "navigation.primary",
@@ -106,6 +107,18 @@ export const I18nKey = {
   notFoundTitle: "error.notFoundTitle",
   notFoundDescription: "error.notFoundDescription",
   notFoundBackHome: "error.notFoundBackHome",
+  writingTitle: "writing.title",
+  writingDescription: "writing.description",
+  writingAllPosts: "writing.allPosts",
+  writingAllTags: "writing.allTags",
+  writingAllCategories: "writing.allCategories",
+  writingTotal: "writing.total",
+  writingDrafts: "writing.drafts",
+  writingPublishedThisMonth: "writing.publishedThisMonth",
+  writingLatestUpdate: "writing.latestUpdate",
+  writingEmpty: "writing.empty",
+  writingView: "writing.view",
+  writingGuide: "writing.guide",
 } as const;
 
 export type I18nKey = (typeof I18nKey)[keyof typeof I18nKey];

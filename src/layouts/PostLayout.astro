@@ -5,6 +5,7 @@ import PostFloatingActions from "@/components/post/PostFloatingActions.astro";
 import PostImagePreview from "@/components/post/PostImagePreview.astro";
 import PostMeta from "@/components/post/PostMeta.astro";
 import PostOutdatedWarning from "@/components/post/PostOutdatedWarning.astro";
+import { isPostOutdated } from "@/components/post/outdatedWarning";
 import TableOfContents from "@/components/post/TableOfContents.astro";
 import { articleGridClass, articleSectionDividerClass } from "@/components/post/articleLayout";
 import DraftBadge from "@/components/ui/DraftBadge.astro";
@@ -66,12 +67,13 @@ const readingContentId = "post-reading-content";
             <TagList class="mt-2" tags={tags} ariaLabel={t(I18nKey.postTagsForTitle, { title })} variant="text" />
           )}
 
-          {postConfig.outdatedWarning.enabled && (
-            <PostOutdatedWarning
-              lastUpdatedAt={getPostModifiedAt(post.data)}
-              thresholdDays={postConfig.outdatedWarning.days}
-            />
-          )}
+          {postConfig.outdatedWarning.enabled &&
+            isPostOutdated(getPostModifiedAt(post.data), postConfig.outdatedWarning.days) && (
+              <PostOutdatedWarning
+                lastUpdatedAt={getPostModifiedAt(post.data)}
+                thresholdDays={postConfig.outdatedWarning.days}
+              />
+            )}
         </header>
 
         <TableOfContents headings={headings} variant="inline" />

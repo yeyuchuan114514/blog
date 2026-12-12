@@ -1,6 +1,6 @@
 import { getEntry } from "astro:content";
 
-export const standalonePageIds = ["about", "friends"] as const;
+export const standalonePageIds = ["about", "friends", "writing-guide"] as const;
 
 type StandalonePageId = (typeof standalonePageIds)[number];
 

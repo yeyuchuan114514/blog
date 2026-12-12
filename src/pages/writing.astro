@@ -1,0 +1,115 @@
+---
+import DraftBadge from "@/components/ui/DraftBadge.astro";
+import EmptyState from "@/components/ui/EmptyState.astro";
+import IconText from "@/components/ui/IconText.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import TextLink from "@/components/ui/TextLink.astro";
+import { siteConfig } from "@/config/siteConfig";
+import { I18nKey, t } from "@/i18n";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getPostHref } from "@/utils/paths";
+import { formatPostDate } from "@/utils/postDates";
+import { getVisiblePosts } from "@/utils/posts";
+
+const posts = await getVisiblePosts();
+const now = new Date();
+const currentMonthKey = formatPostDate(now).slice(0, 7);
+const monthFormatter = new Intl.DateTimeFormat(siteConfig.lang, { year: "numeric", month: "long" });
+
+const months = new Map<string, { key: string; label: string; posts: typeof posts }>();
+for (const post of posts) {
+  const key = formatPostDate(post.data.publishedAt).slice(0, 7);
+  const month = months.get(key) ?? { key, label: monthFormatter.format(post.data.publishedAt), posts: [] };
+
+  month.posts.push(post);
+  months.set(key, month);
+}
+
+const monthGroups = [...months.values()];
+const tagCount = new Set(posts.flatMap(({ data }) => data.tags)).size;
+const categoryCount = new Set(posts.map(({ data }) => data.category)).size;
+const draftCount = posts.filter(({ data }) => data.draft).length;
+const latestUpdate = posts.reduce<Date | undefined>((latest, { data }) => {
+  const date = data.updatedAt ?? data.publishedAt;
+  return !latest || date > latest ? date : latest;
+}, undefined);
+const stats = [
+  { label: t(I18nKey.writingTotal, { count: posts.length }), href: "/posts" },
+  { label: t(I18nKey.writingAllCategories, { count: categoryCount }), href: "/posts" },
+  { label: t(I18nKey.writingAllTags, { count: tagCount }), href: "/tags" },
+  ...(draftCount > 0 ? [{ label: t(I18nKey.writingDrafts, { count: draftCount }), href: "/posts" }] : []),
+  ...(latestUpdate
+    ? [{ label: t(I18nKey.writingLatestUpdate, { date: formatPostDate(latestUpdate) }), href: "/archive" }]
+    : []),
+];
+---
+
+<BaseLayout title={`${t(I18nKey.writingTitle)} · ${siteConfig.title}`} description={t(I18nKey.writingDescription)}>
+  <PageHeader title={t(I18nKey.writingTitle)} intro={t(I18nKey.writingDescription)}>
+    <TextLink class="flex-none" href="/writing-guide">
+      {t(I18nKey.writingGuide)}
+    </TextLink>
+  </PageHeader>
+
+  <ul class="mt-2 mb-8 flex list-none flex-wrap gap-2 p-0">
+    {stats.map(({ label, href }) => (
+      <li>
+        <a
+          class="inline-flex min-h-10 items-center rounded-full border border-border bg-surface px-4 text-sm text-text-soft transition-colors hover:border-border-strong hover:text-text"
+          href={href}
+        >
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  {monthGroups.length > 0 ? (
+    <div class="flex flex-col gap-7 tablet:gap-8">
+      {monthGroups.map(({ key, label, posts: monthPosts }) => (
+        <section class="border-t border-border pt-5 tablet:pt-6" aria-labelledby={`writing-month-${key}`}>
+          <div class="flex items-baseline justify-between gap-3">
+            <h2 class="m-0 text-2xl font-semibold tabular-nums" id={`writing-month-${key}`}>
+              {label}
+            </h2>
+            <span class="text-xs text-muted">
+              {key === currentMonthKey
+                ? t(I18nKey.writingPublishedThisMonth, { count: monthPosts.length })
+                : t(I18nKey.writingTotal, { count: monthPosts.length })}
+            </span>
+          </div>
+
+          <ol class="mt-4 mb-0 ms-1 list-none border-s border-border-strong p-0">
+            {monthPosts.map((post) => (
+              <li class="relative">
+                <span class="absolute top-5 -start-1 size-2 rounded-full bg-border-strong" aria-hidden="true" />
+                <a
+                  class="group ms-4 flex min-h-10 flex-col gap-1 rounded-md px-3 py-3 transition-colors hover:bg-surface-hover tablet:flex-row tablet:items-center tablet:gap-4"
+                  href={getPostHref(post)}
+                >
+                  <time
+                    class="flex-none text-sm text-muted tabular-nums tablet:w-14"
+                    datetime={post.data.publishedAt.toISOString()}
+                  >
+                    {formatPostDate(post.data.publishedAt).slice(5)}
+                  </time>
+                  <span class="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                    <span class="leading-6 font-medium wrap-anywhere underline-offset-4 group-hover:underline">
+                      {post.data.title}
+                    </span>
+                    {post.data.draft && <DraftBadge>{t(I18nKey.postDraft)}</DraftBadge>}
+                  </span>
+                  <IconText class="flex-none text-sm text-muted" icon="folder">
+                    {post.data.category}
+                  </IconText>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  ) : (
+    <EmptyState icon="article">{t(I18nKey.writingEmpty)}</EmptyState>
+  )}
+</BaseLayout>
